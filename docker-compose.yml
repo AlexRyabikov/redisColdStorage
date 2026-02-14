@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: demo-postgres
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-clicker}"
+      POSTGRES_USER: "${POSTGRES_USER:-clicker}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-clicker}"
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:${POSTGRES_PORT:-5432}"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./ops/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-clicker} -d ${POSTGRES_DB:-clicker} -p ${POSTGRES_PORT:-5432}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: demo-redis
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: api
+    container_name: demo-api
+    environment:
+      APP_ADDR: ":8080"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-clicker}:${POSTGRES_PASSWORD:-clicker}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-clicker}?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+    ports:
+      - "${API_HOST_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: worker
+    container_name: demo-worker
+    environment:
+      DATABASE_URL: "postgres://${POSTGRES_USER:-clicker}:${POSTGRES_PASSWORD:-clicker}@${POSTGRES_HOST:-postgres}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-clicker}?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+      FLUSH_INTERVAL: "3s"
+      FLUSH_BATCH_SIZE: "1000"
+      METRICS_ADDR: ":8081"
+    ports:
+      - "${WORKER_METRICS_HOST_PORT:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: demo-web
+    ports:
+      - "${WEB_HOST_PORT:-5173}:80"
+    depends_on:
+      - api
+
+volumes:
+  pg_data:
+  redis_data:

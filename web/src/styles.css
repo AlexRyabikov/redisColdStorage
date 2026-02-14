@@ -1,0 +1,106 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #e6e7eb;
+  background: radial-gradient(circle at 20% 10%, #11395f, #0d1524 50%, #090d15 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(560px, 100%);
+  background: rgba(7, 13, 24, 0.78);
+  border: 1px solid rgba(98, 134, 192, 0.4);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7ca8df;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 8px 0 18px;
+  font-size: 28px;
+}
+
+.userRow {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.userRow input {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #304464;
+  background: #0f1b2f;
+  color: #e6e7eb;
+  padding: 0 12px;
+}
+
+.tapButton {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  height: 54px;
+  background: linear-gradient(135deg, #43ddaf, #26abf2);
+  color: #05222f;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tapButton:active {
+  transform: translateY(1px) scale(0.998);
+}
+
+.stats {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 38, 0.7);
+  border: 1px solid rgba(105, 125, 158, 0.34);
+}
+
+.stats p {
+  margin: 8px 0;
+}
+
+.status.ok {
+  color: #6dfbb8;
+}
+
+.status.error {
+  color: #ff9da1;
+}
+
+.status.sending {
+  color: #ffe58f;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 24px;
+  }
+}
