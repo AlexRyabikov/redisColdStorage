@@ -1,5 +1,9 @@
 FROM node:22-alpine AS build
 WORKDIR /app
+ARG VITE_API_URL
+ARG VITE_API_PORT
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_API_PORT=$VITE_API_PORT
 COPY package.json ./
 RUN npm install
 COPY . .

@@ -59,6 +59,8 @@ Key env variables:
 - `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` - DB connection settings used by API/worker
 - `REDIS_HOST_PORT` - Redis port exposed on host
 - `WORKER_METRICS_HOST_PORT` - worker metrics host port (maps to container `8081`)
+- `VITE_API_PORT` - API port used by frontend build (defaults to `API_HOST_PORT`)
+- `VITE_API_URL` - optional full API URL override for frontend build
 
 ## API
 

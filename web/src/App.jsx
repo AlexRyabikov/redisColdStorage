@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const apiPort = import.meta.env.VITE_API_PORT || "18080";
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  `${window.location.protocol}//${window.location.hostname}:${apiPort}`;
 const BATCH_SIZE = 20;
 const FLUSH_MS = 500;
 const REFRESH_MS = 1500;
