@@ -102,7 +102,7 @@ func (s *Store) ApplyDeltas(ctx context.Context, rows []DeltaRow) error {
 	valueParts := make([]string, 0, len(rows))
 	for i, row := range rows {
 		idx := i * 3
-		valueParts = append(valueParts, fmt.Sprintf("($%d, $%d, $%d)", idx+1, idx+2, idx+3))
+		valueParts = append(valueParts, fmt.Sprintf("($%d::text, $%d::bigint, $%d::bigint)", idx+1, idx+2, idx+3))
 		args = append(args, row.UserID, row.GoldDelta, row.ClicksDelta)
 	}
 
